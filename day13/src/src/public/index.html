@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop API UI</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+      .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+      input, button { padding: 0.5rem 0.75rem; font-size: 1rem; }
+      pre { background: #111; color: #eee; padding: 1rem; border-radius: 6px; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <h1>Shop API Tester</h1>
+
+    <div class="row">
+      <button id="loadBtn" type="button">Load Products</button>
+      <input id="searchInput" type="text" placeholder="Search (e.g. speaker)" />
+      <button id="searchBtn" type="button">Search</button>
+    </div>
+
+    <div class="row">
+      <input id="productId" type="number" value="10" min="1" style="width: 90px;" />
+      <input id="qty" type="number" value="1" min="1" style="width: 80px;" />
+      <button id="orderBtn" type="button">Place Order</button>
+    </div>
+
+    <pre id="out">Ready.</pre>
+
+    <script>
+      const out = document.getElementById("out");
+      const show = (data) => { out.textContent = JSON.stringify(data, null, 2); };
+
+      async function loadProducts(q = "") {
+        const url = q ? `/api/products?q=${encodeURIComponent(q)}` : "/api/products";
+        const res = await fetch(url);
+        show({ status: res.status, data: await res.json() });
+      }
+
+      document.getElementById("loadBtn").addEventListener("click", () => loadProducts());
+      document.getElementById("searchBtn").addEventListener("click", () => {
+        loadProducts(document.getElementById("searchInput").value.trim());
+      });
+
+      document.getElementById("orderBtn").addEventListener("click", async () => {
+        const id = Number(document.getElementById("productId").value);
+        const qty = Number(document.getElementById("qty").value);
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: [{ id, qty }] }),
+        });
+        show({ status: res.status, data: await res.json() });
+      });
+
+      loadProducts();
+    </script>
+  </body>
+</html>

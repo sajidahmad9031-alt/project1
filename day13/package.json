@@ -1,0 +1,13 @@
+{
+  "name": "day13-shop",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "test:mini": "node --test day13/mini.test.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "zod": "^3.23.8"
+  }
+}
