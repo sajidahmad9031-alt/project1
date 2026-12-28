@@ -1,0 +1,32 @@
+### requests.http
+GET http://localhost:3000/api/products?limit=2
+
+###
+GET http://localhost:3000/api/products?category=bags&sort=-price
+
+###
+GET http://localhost:3000/api/products?q=shirt&max=500
+
+###
+GET http://localhost:3000/api/products/3
+
+###
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{"name": "Notebook", "category": "office", "price": 60, "stock": 100}
+
+###
+PATCH http://localhost:3000/api/products/13
+Content-Type: application/json
+
+{"price": 55}
+
+###
+DELETE http://localhost:3000/api/products/13
+
+###
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{"items": [{"id": 3, "qty": 2}, {"id": 10, "qty": 1}]}
